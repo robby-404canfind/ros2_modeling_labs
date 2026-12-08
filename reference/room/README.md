@@ -12,7 +12,7 @@ In Traffic Editor choose **File → Open** and select room.building.yaml. The ou
 In Files, right-click inside the folder containing your saved room.building.yaml and choose **Open in Terminal**. Export it:
 
 ```bash
-building_map_generator gazebo room.building.yaml room.sdf models
+ros2 run rmf_building_map_tools building_map_generator gazebo room.building.yaml room.sdf models
 python3 ~/modeling_reference_ws/src/ros2_modeling_labs/reference/room/prepare_world.py .
 export GZ_SIM_RESOURCE_PATH="$PWD/models:${GZ_SIM_RESOURCE_PATH:-}"
 gz sim -r classroom.sdf
