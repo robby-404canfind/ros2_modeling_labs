@@ -29,7 +29,20 @@ In a second terminal, run `ros2 run tf2_ros tf2_echo map table1`. The table orig
 ros2 launch urdfbot_description urdf_visualize.launch.py model:=ch02_03_1.urdf
 ```
 
-Use the same command with another filename from [urdf](urdfbot_description/urdf). Ch02-04 compares fixed links and visual offsets. Ch02-05 compares continuous, revolute and prismatic joints. Ch02-06 adds colors, Ch02-07 uses meshes, and Ch02-08 adds the arm and claw. For Ch02-09 open `ch02_09_plot.urdf`, move the claw slider and compare the two positions on /joint_states.
+Use the same command with another filename from [urdf](urdfbot_description/urdf). Ch02-04 compares fixed links and visual offsets. Ch02-05 compares continuous, revolute and prismatic joints. Ch02-06 adds colors, Ch02-07 uses meshes, and Ch02-08 adds the arm and claw. For Ch02-09, stop the previous launch and open the claw model. Install the plotting tools once.
+
+```bash
+sudo apt install ros-lyrical-plotjuggler ros-lyrical-foxglove-bridge
+ros2 launch urdfbot_description urdf_visualize.launch.py model:=ch02_09_plot.urdf
+```
+
+In a second terminal, open the bridge on your own computer:
+
+```bash
+ros2 run foxglove_bridge foxglove_bridge --ros-args -p address:=127.0.0.1 -p port:=18765
+```
+
+In a third terminal, run `ros2 run plotjuggler plotjuggler`. Under **Streaming**, select **Foxglove ROS2 Bridge**, click **Start**, then connect to `ws://127.0.0.1:18765`. Subscribe to **/joint_states**. Drag the two claw position series onto the same plot and move the claw A slider. At 0.70 rad on claw A, claw B reads 0.07 rad.
 
 ## Part 3 · Small House and physical properties
 

@@ -8,9 +8,9 @@ Student files for Parts 2–4 on Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty. I
 
 | When you reach | Download | What to do in Files |
 |---|---|---|
-| Part 2 Ch02-07 · Meshes | [URDF robot meshes and texture](https://raw.githubusercontent.com/robby-404canfind/ros2_modeling_labs/main/starter/part2/urdf_meshes.zip) | Extract the ZIP. Open the extracted meshes folder. Copy the five DAE files and the PNG into the meshes folder of your urdfbot_description package. |
-| Part 3 Ch02-02 · Simulation package | [Four-wheel robot meshes](https://raw.githubusercontent.com/robby-404canfind/ros2_modeling_labs/main/starter/part3/meshes.zip) | Extract the ZIP. Copy its meshes folder into mybot_description. |
-| Part 3 Ch02-04 · Build a world | [Floor plan and starting layout](https://raw.githubusercontent.com/robby-404canfind/ros2_modeling_labs/main/starter/part3/room-starter.zip) | Extract the two files into the same folder. Open room.building.yaml with Traffic Editor. |
+| Part 2 Ch02-07 · Meshes | [URDF robot meshes and texture](https://raw.githubusercontent.com/robby-404canfind/ros2_modeling_labs/v1.0.0/starter/part2/urdf_meshes.zip) | Extract the ZIP. Open the extracted meshes folder. Copy the five DAE files and the PNG into the meshes folder of your urdfbot_description package. |
+| Part 3 Ch02-02 · Simulation package | [Four-wheel robot meshes](https://raw.githubusercontent.com/robby-404canfind/ros2_modeling_labs/v1.0.0/starter/part3/meshes.zip) | Extract the ZIP. Copy its meshes folder into mybot_description. |
+| Part 3 Ch02-04 · Build a world | [Floor plan and starting layout](https://raw.githubusercontent.com/robby-404canfind/ros2_modeling_labs/v1.0.0/starter/part3/room-starter.zip) | Extract the floor plan, layout and conversion script into the same folder. Open room.building.yaml with Traffic Editor. |
 
 ## Chapter references
 
