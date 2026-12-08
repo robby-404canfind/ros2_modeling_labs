@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>mybot_simulation</name>
+  <version>1.0.0</version>
+  <description>Gazebo Jetty launch files for the course robots and Small House.</description>
+  <maintainer email="noreply@users.noreply.github.com">Course maintainers</maintainer>
+  <license>Course materials</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>mybot_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
