@@ -72,6 +72,12 @@ For Ch02-07, leave Small House running. In another terminal, spawn the model wit
 ros2 launch mybot_simulation spawn_robot.launch.py model:=ch02_06.urdf
 ```
 
+To inspect the transforms in Ch02-07, stop the separate world first. The combined example opens Small House and RViz, loads the same URDF in both, and publishes the fixed camera transform. The wheel transforms appear once a source publishes their joint angles in Part 4.
+
+```bash
+ros2 launch mybot_simulation house_robot.launch.py
+```
+
 ## Part 4 · Drive, sensors and Xacro
 
 Ch01-02 starts the drive and wheel-state systems:
