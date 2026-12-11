@@ -30,6 +30,8 @@ def start(context):
         Node(package="ros_gz_bridge", executable="parameter_bridge", name="clock_bridge",
              arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"]),
     ]
+    # The wheel centers sit 0.025 m below base_link. The wheel radius is 0.035 m.
+    base_height = 0.025 + 0.035
     for index, name in enumerate(("robot1", "robot2") if dual else ("mybot",)):
         namespace = name if dual else ""
         prefix = name + "/" if dual else ""
@@ -47,14 +49,14 @@ def start(context):
                               "robot_description": ParameterValue(robot, value_type=str)}]),
             Node(package="ros_gz_sim", executable="create", name="spawn_" + name,
                  arguments=["-world", "course2", "-name", name, "-topic", "/" + prefix + "robot_description",
-                            "-x", str(index), "-y", str(index), "-z", "0.03" if dual else "0.28"]),
+                            "-x", str(index), "-y", str(index), "-z", str(base_height + 0.002) if dual else "0.28"]),
             Node(package="ros_gz_bridge", executable="parameter_bridge", name="bridge_" + name,
                  arguments=["/" + prefix + topic for topic in topics],
                  remappings=[("/" + prefix + "tf", "/tf")] if dual else []),
         ])
         if dual:
             actions.append(Node(package="tf2_ros", executable="static_transform_publisher",
-                name="world_to_" + name, arguments=["--x", str(index), "--y", str(index), "--z", "0",
+                name="world_to_" + name, arguments=["--x", str(index), "--y", str(index), "--z", str(base_height),
                                                     "--frame-id", "world", "--child-frame-id", prefix + "odom"]))
     return actions
 

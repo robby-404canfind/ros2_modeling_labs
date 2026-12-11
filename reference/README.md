@@ -121,10 +121,22 @@ In Ch02-03 start two smaller box robots instead.
 ros2 launch mybot_simulation box_bot_spawn_two_robots.launch.py
 ```
 
-Inspect `ros2 run tf2_ros tf2_echo world robot2/base_link`. Run the keyboard controller for robot1 and confirm that robot2 stays still:
+Run `ros2 topic list` and locate the two command topics. Before driving, run `ros2 run tf2_ros tf2_echo world robot2/base_link`. The second base should be near (1, 1, 0.06) m. Press **Ctrl+C** to stop the echo.
+
+Start `rviz2 --ros-args -p use_sim_time:=true`. Set **Fixed Frame** to `world` and add **TF**. Add two **RobotModel** displays. Use `/robot1/robot_description` with **TF Prefix** `robot1`, then `/robot2/robot_description` with **TF Prefix** `robot2`.
+
+Start the keyboard controller without a remap. In this world neither robot subscribes to `/cmd_vel`. Check with `ros2 topic info /cmd_vel` in a second terminal, then stop the controller. Run the commands below one at a time. Drive robot1 forward with **i**, stop with **k**, then quit with **Ctrl+C**. Use **j** and **k** to turn and stop robot2. Check the other robot stays still in each test.
+
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
 
 ```bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/robot1/cmd_vel
+```
+
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/robot2/cmd_vel
 ```
 
 ## Part 4 · UniversalBot
