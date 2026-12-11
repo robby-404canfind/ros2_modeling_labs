@@ -49,6 +49,13 @@ def start(context):
             "/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model", "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
             "/imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU", "/rear_rgb_camera/image@sensor_msgs/msg/Image[gz.msgs.Image",
             "/camera/depth@sensor_msgs/msg/Image[gz.msgs.Image"]),
+        # The cloud uses forward X. Keep the depth image in its optical frame.
+        Node(package="ros_gz_bridge", executable="parameter_bridge", name="depth_points_bridge",
+             arguments=["/camera/depth/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked"],
+             parameters=[{
+                 "override_frame_id": "camera_link",
+                 "qos_overrides./camera/depth/points.publisher.reliability": "best_effort",
+             }]),
     ]
 
 
