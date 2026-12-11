@@ -80,21 +80,32 @@ ros2 launch mybot_simulation house_robot.launch.py
 
 ## Part 4 · Drive, sensors and Xacro
 
-Ch01-02 starts the drive and wheel-state systems:
+In Ch01-02, launch [drive.urdf](mybot_description/urdf/drive.urdf) with the drive and wheel-state systems.
 
 ```bash
-ros2 launch mybot_simulation mybot_simulation.launch.py sensors:=false
+ros2 launch mybot_simulation drive_robot.launch.py
 ```
 
-In a second terminal run `ros2 run teleop_twist_keyboard teleop_twist_keyboard`. Click that terminal, press **i** to drive forward and **k** to stop. For Ch01-04 stop the simulator and start it again with the sensors:
+In a second terminal run `ros2 run teleop_twist_keyboard teleop_twist_keyboard`. Click that terminal, press **i** to drive forward and **k** to stop. Press Ctrl+C in the controller terminal and then in the launch terminal. For Ch01-04, start [sensors.urdf](mybot_description/urdf/sensors.urdf) with both sensor bridges enabled.
 
 ```bash
-ros2 launch mybot_simulation mybot_simulation.launch.py
+ros2 launch mybot_simulation drive_robot.launch.py model:=sensors.urdf sensors:=true
 ```
 
-In another terminal try `ros2 topic echo /scan --field ranges --once` or `ros2 topic echo /camera/image --field width --once`. Drive a short distance toward the wall, stop, and compare the center beams. The example has 360 scan readings and a 640 × 480 RGB image.
+In the RViz window that opens, set **Fixed Frame** to **odom**. Use **Add → By topic** to select **Image** under **/camera/image** and **LaserScan** under **/scan**. Check the 640 × 480 image and a near-forward reading from the 360-beam scan in another terminal.
 
-The launch file uses the installed [mybot Xacro](mybot_description/urdf/mybot.urdf.xacro). In Ch02-03 start two smaller box robots instead:
+```bash
+ros2 topic echo /camera/image --field width --once
+ros2 topic echo /scan --field ranges.[180] --once
+```
+
+Start the keyboard controller again, drive briefly toward the wall and stop with **k**. Repeat the same scan command. The distance should decrease. To inspect the calibration in RQt, leave this extra bridge running in its own terminal.
+
+```bash
+ros2 run ros_gz_bridge parameter_bridge '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'
+```
+
+In Ch02-02, switch to [the Xacro model](mybot_description/urdf/mybot.urdf.xacro) with `ros2 launch mybot_simulation mybot_simulation.launch.py`. Stop the previous launch and any separate bridges first. In Ch02-03 start two smaller box robots instead.
 
 ```bash
 ros2 launch mybot_simulation box_bot_spawn_two_robots.launch.py
