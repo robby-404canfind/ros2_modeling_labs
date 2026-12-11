@@ -39,7 +39,8 @@ def start(context):
                   "joint_states@sensor_msgs/msg/JointState[gz.msgs.Model", "tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V"]
         if not dual and sensors == "true":
             topics.extend(["scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
-                           "camera/image@sensor_msgs/msg/Image[gz.msgs.Image"])
+                           "camera/image@sensor_msgs/msg/Image[gz.msgs.Image",
+                           "camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo"])
         actions.extend([
             Node(package="robot_state_publisher", executable="robot_state_publisher", namespace=namespace,
                  parameters=[{"frame_prefix": prefix, "use_sim_time": True,

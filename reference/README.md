@@ -105,7 +105,17 @@ Start the keyboard controller again, drive briefly toward the wall and stop with
 ros2 run ros_gz_bridge parameter_bridge '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'
 ```
 
-In Ch02-02, switch to [the Xacro model](mybot_description/urdf/mybot.urdf.xacro) with `ros2 launch mybot_simulation mybot_simulation.launch.py`. Stop the previous launch and any separate bridges first. In Ch02-03 start two smaller box robots instead.
+In Ch02-02, stop the previous launch and the separate camera bridge. The [Xacro launch file](mybot_simulation/launch/xacro_robot.launch.py) expands [the main file](mybot_description/urdf/mybot.urdf.xacro) and [its Gazebo settings](mybot_description/urdf/mybot.gazebo.xacro) and starts all three sensor bridges. To inspect the result before you launch, run the following commands.
+
+```bash
+xacro "$(ros2 pkg prefix --share mybot_description)/urdf/mybot.urdf.xacro" -o /tmp/mybot-expanded.urdf
+check_urdf /tmp/mybot-expanded.urdf
+ros2 launch mybot_simulation xacro_robot.launch.py
+```
+
+If you saved the RViz layout in Ch01-04, open a second terminal and run `rviz2 -d ~/ros2_ws/sensors.rviz --ros-args -p use_sim_time:=true`. Check the camera image and the scan as you drive. Stop the controller, RViz and the launch before continuing.
+
+In Ch02-03 start two smaller box robots instead.
 
 ```bash
 ros2 launch mybot_simulation box_bot_spawn_two_robots.launch.py
