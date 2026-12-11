@@ -30,7 +30,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             name='publish_joints',
             default_value='true',
-            description='Launch joint_states_publisher'
+            description='Launch joint_state_publisher'
         ),
 
         DeclareLaunchArgument(

@@ -11,7 +11,7 @@
           <!-- <mesh filename="" scale="0.001 0.001 0.001"/> -->
         </geometry>
         <material name="yellow">
-          <color rgba="0.8784 0.6627 0.6627 1.0"/>
+          <color rgba="0.8392 0.6314 0.0 1.0"/>
         </material>
       </visual>
 

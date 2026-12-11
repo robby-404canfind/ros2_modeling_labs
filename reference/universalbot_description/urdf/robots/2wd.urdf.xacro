@@ -5,7 +5,7 @@
   <xacro:include filename="$(find universalbot_description)/urdf/mech/base.urdf.xacro" />
   <xacro:include filename="$(find universalbot_description)/urdf/mech/wheel.urdf.xacro" />
   <xacro:include filename="$(find universalbot_description)/urdf/mech/caster_wheel.urdf.xacro" />
-  <xacro:include filename="$(find universalbot_description)/urdf/sensors/camera.urdf.xacro" />v
+  <xacro:include filename="$(find universalbot_description)/urdf/sensors/camera.urdf.xacro" />
   <xacro:include filename="$(find universalbot_description)/urdf/sensors/depth_sensor.urdf.xacro" />
   <xacro:include filename="$(find universalbot_description)/urdf/sensors/imu.urdf.xacro" />
   <xacro:include filename="$(find universalbot_description)/urdf/sensors/generic_laser.urdf.xacro" />
@@ -38,6 +38,6 @@
     <xacro:insert_block name="rear_camera_sensor_pose" />
   </xacro:rgb_camera>
 
-  <xacro:diff_drive_controller wheel_separation="${wheel_pos_y * 2}" wheel_radius="${wheel_radius}" wheel_torque="${wheel_torque}" />
+  <xacro:diff_drive_controller wheel_separation="${wheel_pos_y * 2}" wheel_radius="${wheel_radius}" />
 
 </robot>
