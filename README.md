@@ -26,6 +26,6 @@ Student files for Parts 2–4 on Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty. I
 | Part 4 Ch01-02 and Ch01-04 · Control and sensors | [Drive model](reference/mybot_description/urdf/drive.urdf) · [Sensor model](reference/mybot_description/urdf/sensors.urdf) · [Run the two stages](reference/README.md#part-4--drive-sensors-and-xacro) |
 | Part 4 Ch02-02 and Ch02-03 · Xacro and multiple robots | [Single robot and box robot Xacro](reference/mybot_description/urdf) · [Two-robot launch file](reference/mybot_simulation/launch/box_bot_spawn_two_robots.launch.py) |
 | Part 4 Ch03-01 and Ch03-02 · Modular drivetrains | [UniversalBot package and Xacro layout](reference/universalbot_description) · [Drive the three variants](reference/README.md#part-4--universalbot) |
-| Part 4 Ch03-03 · Model optimization | [Compare collision shapes and the simplified visual mesh](reference/README.md#part-4--mesh-optimization) |
+| Part 4 Ch03-03 · Model optimization | [Compare collision shapes and the simplified visual mesh](reference/README.md#part-4--mesh-optimization) · [Optional FPS display for overlapping labels](starter/part4/ReadableFps) |
 
 [Run the completed packages in a separate workspace](reference/README.md) · [Asset credits](ATTRIBUTION.md)
